@@ -36,3 +36,13 @@ if compat == "modern":
 if mc == "1.21.11":
     g = open("build.gradle").read().replace("1.11-SNAPSHOT", "1.14-SNAPSHOT")
     open("build.gradle", "w").write(g)
+
+# 1.21.9+ made world.isClient private
+if compat == "modern":
+    p = pathlib.Path("src/main/java/dev/nova/client/NovaClient.java")
+    p.write_text(p.read_text(encoding="utf-8").replace("world.isClient &&", "world.isClient() &&"), encoding="utf-8")
+
+# 1.21.11 renamed the button click sound method
+if mc == "1.21.11":
+    p = pathlib.Path("src/main/java/dev/nova/client/NovaScreen.java")
+    p.write_text(p.read_text(encoding="utf-8").replace("PositionedSoundInstance.master(", "PositionedSoundInstance.ui("), encoding="utf-8")
