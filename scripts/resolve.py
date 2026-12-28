@@ -22,3 +22,17 @@ for k, v in (("minecraft_version", mc), ("yarn_mappings", yarn), ("loader_versio
     props = re.sub(rf"^{k}=.*$", f"{k}={v}", props, flags=re.M)
 open("gradle.properties", "w").write(props)
 print(mc, yarn, loader, api, compat)
+
+# 1.21.9+ moved SkinTextures and renamed the player skin method
+if compat == "modern":
+    import pathlib
+    for f in pathlib.Path("src").rglob("*.java"):
+        s = f.read_text(encoding="utf-8")
+        s = s.replace("net.minecraft.client.util.SkinTextures", "net.minecraft.entity.player.SkinTextures")
+        s = s.replace('method = "getSkinTextures"', 'method = "getSkin"')
+        f.write_text(s, encoding="utf-8")
+
+# 1.21.11 needs a newer Loom
+if mc == "1.21.11":
+    g = open("build.gradle").read().replace("1.11-SNAPSHOT", "1.14-SNAPSHOT")
+    open("build.gradle", "w").write(g)
