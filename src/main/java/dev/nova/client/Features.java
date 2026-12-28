@@ -142,8 +142,7 @@ public final class Features {
         Freelook.active = f;
 
         // time changer
-        if (Mods.on("Time Changer")) mc.world.setTimeOfDay(TIMES[Math.min(Mods.opt("Time Changer"), TIMES.length - 1)]);
-
+               if (Mods.on("Time Changer")) mc.world.getLevelProperties().setTimeOfDay(TIMES[Math.min(Mods.opt("Time Changer"), TIMES.length - 1)]);
         // hitboxes
         boolean hb = Mods.on("Hitbox");
         if (hb != hitboxOn) {
