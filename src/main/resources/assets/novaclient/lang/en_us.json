@@ -1,0 +1,9 @@
+{
+  "key.novaclient.menu": "Open Nova Client menu",
+  "key.novaclient.zoom": "Zoom (hold)",
+  "key.novaclient.freelook": "Freelook (hold)",
+  "key.novaclient.wp_add": "Add waypoint here",
+  "key.novaclient.wp_clear": "Clear all waypoints",
+  "key.categories.novaclient": "Nova Client",
+  "key.category.novaclient.main": "Nova Client"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "novaclient",
+  "version": "${version}",
+  "name": "Nova Client",
+  "description": "Nova Client: in-game menu (Right Shift), 30+ HUD / render / utility modules and a skin changer.",
+  "authors": ["Nova"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.nova.client.NovaClient"] },
+  "mixins": [ { "config": "novaclient.mixins.json", "environment": "client" } ],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "${mc}", "java": ">=21", "fabric-api": "*" }
+}
